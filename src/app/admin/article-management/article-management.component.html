@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2>Gestion des Articles</h2>
+  <div class="mb-3">
+    <input [(ngModel)]="articleForm.designation" placeholder="Désignation" class="form-control mb-2">
+    <input [(ngModel)]="articleForm.code_article" placeholder="Code article" class="form-control mb-2">
+    <input [(ngModel)]="articleForm.qualite" placeholder="Qualité" class="form-control mb-2">
+    <input [(ngModel)]="articleForm.couleur" placeholder="Couleur" class="form-control mb-2">
+    <input [(ngModel)]="articleForm.grammage" placeholder="Grammage" class="form-control mb-2">
+    <input [(ngModel)]="articleForm.format" placeholder="Format" class="form-control mb-2">
+    <input [(ngModel)]="articleForm.prix_unitaire" placeholder="Prix unitaire" type="number" class="form-control mb-2">
+    <button (click)="addOrUpdateArticle()" class="btn btn-primary">
+      {{ articleForm.id ? 'Modifier' : 'Ajouter' }}
+    </button>
+  </div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Désignation</th><th>Code</th><th>Qualité</th><th>Couleur</th><th>Grammage</th><th>Format</th><th>Prix</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of articles">
+        <td>{{ a.designation }}</td><td>{{ a.code_article }}</td><td>{{ a.qualite }}</td><td>{{ a.couleur }}</td><td>{{ a.grammage }}</td><td>{{ a.format }}</td><td>{{ a.prix_unitaire }}</td>
+        <td>
+          <button (click)="selectArticle(a)" class="btn btn-sm btn-info">Modifier</button>
+          <button (click)="deleteArticle(a.id)" class="btn btn-sm btn-danger">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

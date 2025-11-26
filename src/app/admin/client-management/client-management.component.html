@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2>Gestion des Clients</h2>
+  <div class="mb-3">
+    <input [(ngModel)]="clientForm.nom" placeholder="Nom" class="form-control mb-2">
+    <input [(ngModel)]="clientForm.prenom" placeholder="Prénom" class="form-control mb-2">
+    <input [(ngModel)]="clientForm.adresse" placeholder="Adresse" class="form-control mb-2">
+    <input [(ngModel)]="clientForm.code_tva" placeholder="Code TVA" class="form-control mb-2">
+    <button (click)="addOrUpdateClient()" class="btn btn-success">
+      {{ clientForm.id ? 'Modifier' : 'Ajouter' }}
+    </button>
+  </div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Nom</th><th>Prénom</th><th>Adresse</th><th>TVA</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clients">
+        <td>{{ c.nom }}</td><td>{{ c.prenom }}</td><td>{{ c.adresse }}</td><td>{{ c.code_tva }}</td>
+        <td>
+          <button (click)="selectClient(c)" class="btn btn-sm btn-info">Modifier</button>
+          <button (click)="deleteClient(c.id)" class="btn btn-sm btn-danger">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+.facture-style {
+  font-family: 'Courier New', Courier, monospace;
+  border: 1px solid #333;
+  padding: 20px;
+  margin-top: 20px;
+  background: white;
+}
+
+.facture-style h3, .facture-style p {
+  margin: 0;
+}
+
+.table th, .table td {
+  font-size: 12px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.text-end {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}

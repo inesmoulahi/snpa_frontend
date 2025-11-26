@@ -1,0 +1,10 @@
+<div class="container mt-5">
+  <h2>Connexion</h2>
+  <div class="mb-3">
+    <input [(ngModel)]="email" class="form-control" placeholder="Email" />
+  </div>
+  <div class="mb-3">
+    <input [(ngModel)]="mot_de_passe" type="password" class="form-control" placeholder="Mot de passe" />
+  </div>
+  <button class="btn btn-primary" (click)="seConnecter()">Se connecter</button>
+</div>
